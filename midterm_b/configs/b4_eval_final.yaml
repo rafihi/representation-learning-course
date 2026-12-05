@@ -1,0 +1,8 @@
+# B2 final comparison: best loss + best recipe vs best loss + SimCLR default recipe (full setting), frozen protocol on
+# Tiny-ImageNet and the transfer dataset. Does the recipe ranking still hold on the transfer dataset?
+extends: configs/b4_eval_losses.yaml
+out_dir: results/b4_eval_final
+models:
+  - {name: random_init, type: random, seed: 0}
+  - {name: best_recipe, run_dir: runs/b3_final_best}
+  - {name: simclr_default, run_dir: runs/b3_final_default}

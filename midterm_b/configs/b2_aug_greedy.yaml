@@ -1,0 +1,11 @@
+# B2 beyond pairs: greedy forward selection. Start from the best pair of b2_aug_grid (validation k-NN), add the
+# augmentation that helps most, repeat while validation k-NN improves. Recipes trained in the grid are re-used.
+task: augsearch
+seed: 0
+grid_csv: results/b2_aug_grid/results.csv
+pool: [crop, flip, color, gray, blur, cutout]
+max_rounds: 4
+min_gain: 0.0
+base_config: configs/base_simclr.yaml
+from_sweep: {csv: results/b1_losses/results.csv, where: {model.loss: nt_xent}, keys: [model.loss, model.temperature]}
+out_dir: results/b2_aug_greedy
