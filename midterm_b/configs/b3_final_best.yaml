@@ -1,0 +1,9 @@
+# Final model (FULL setting, 450 img/class = 90k images, 50 epochs): the best loss of B1 with its tuned
+# tau / lambda, trained with the best augmentation recipe of B2. Both are read AUTOMATICALLY from the validation results.
+extends: configs/base_simclr.yaml
+out_dir: runs/b3_final_best
+data: {train_per_class: 450}
+trainer: {max_epochs: 50, knn_every: 10}
+from_sweep:
+  - {csv: results/b1_losses/results.csv, keys: [model.loss, model.temperature, model.lam]}
+  - {csv: results/b2_analysis/recipes_ranked.csv, keys: [aug.ops]}

@@ -1,0 +1,12 @@
+# B1 batch-size sensitivity: the best VALIDATION trial of each loss (from b1_losses) re-run as one short proxy run at
+# batch 64 instead of 256 (same epochs; the lr is rescaled by sqrt(64/256), see base_simclr.yaml).
+task: sweep
+mode: best_per_group
+seed: 0
+source_csv: results/b1_losses/results.csv
+group_by: model.loss
+keys: [model.loss, model.temperature, model.lam]
+base_config: configs/base_simclr.yaml
+base_overrides: {data: {batch_size: 64}}
+out_dir: results/b1_batch64
+smoke_trials: 3
