@@ -1,4 +1,0 @@
-midterm_b/runs/
-midterm_b/data_cache/
-midterm_b/runs_smoke/
-midterm_b/results_smoke/

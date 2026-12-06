@@ -1,5 +1,0 @@
-# Final TEST numbers for fine-tuning: evaluates the models selected on VALIDATION by b5_finetune.yaml (no re-training).
-extends: configs/b5_finetune.yaml
-split: test
-out_dir: results/final_test/b5_finetune
-reuse_selected_from: results/b5_finetune
