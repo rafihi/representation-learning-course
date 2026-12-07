@@ -1,6 +1,0 @@
-# B1 figures and tables (no GPU training): alignment-uniformity figure (required), Spearman of alignment / uniformity
-# vs validation linear probe, per-trial table with the z_hat std collapse check, batch-size sensitivity.
-task: analyze_losses
-out_dir: results/b1_analysis
-losses_csv: results/b1_losses/results.csv
-batch_csv: results/b1_batch64/results.csv

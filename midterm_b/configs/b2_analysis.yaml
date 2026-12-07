@@ -1,8 +1,0 @@
-# B2 figures and tables (no training): heatmaps as SimCLR Fig. 5 (k-NN and linear probe), every recipe ranked by
-# validation k-NN, best_recipe.json (used by the final run), example views of each recipe.
-task: analyze_augs
-out_dir: results/b2_analysis
-grid_csv: results/b2_aug_grid/results.csv
-greedy_csv: results/b2_aug_greedy/results.csv
-pool: [crop, flip, color, gray, blur, cutout]
-data: {cache_dir: data_cache, train_per_class: 100, val_per_class: 50, test_per_class: 50, batch_size: 256}

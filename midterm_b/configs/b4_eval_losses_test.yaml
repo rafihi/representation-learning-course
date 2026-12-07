@@ -1,3 +1,0 @@
-extends: configs/b4_eval_losses.yaml
-split: test
-out_dir: results/final_test/b4_eval_losses

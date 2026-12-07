@@ -1,8 +1,0 @@
-# Comparison run for B2: the same best loss and tau / lambda, same full setting, but the SimCLR DEFAULT recipe.
-# If the best recipe of B2 is the default itself, this run is not repeated: it re-uses runs/b3_final_best.
-extends: configs/b3_final_best.yaml
-out_dir: runs/b3_final_default
-from_sweep:
-  - {csv: results/b1_losses/results.csv, keys: [model.loss, model.temperature, model.lam]}
-aug: {ops: [crop, flip, color, gray, blur]}
-same_as: runs/b3_final_best
